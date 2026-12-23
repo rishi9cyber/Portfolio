@@ -178,6 +178,15 @@ section.content{padding-top:117px}.section-title{font-weight:850;color:#f3f8ff}.
 <dialog id="caseDialog" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow">Selected security initiative</div><h2 id="modalTitle"></h2></div><button class="closebtn" id="closeDialog" aria-label="Close case study">×</button></div><div class="modal-body" id="modalBody"></div><div class="modal-bottom">Selected work is summarized at a high level; internal systems and identities are intentionally excluded.</div></dialog>
 <script>
 'use strict';
+// Keep the public portfolio address clean if a referring app appends tracking parameters.
+try {
+  const cleanUrl = new URL(window.location.href);
+  const trackingKeys = [...cleanUrl.searchParams.keys()].filter(key => /^utm_/i.test(key));
+  if (trackingKeys.length) {
+    trackingKeys.forEach(key => cleanUrl.searchParams.delete(key));
+    window.history.replaceState(null, '', cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+  }
+} catch (_) { /* Browsers with restricted history access leave the page unchanged. */ }
 const cases={
  governance:{title:'RBAC governance & independent approvals',sections:[['The roadblock','Role approvals can become ambiguous when organizational reporting lines, cost-center ownership and system-role owners differ. A role owner should not automatically become their own approver.'],['My approach','Compared HR cost-center ownership and manager-chain data with identity governance assignments; mapped control exceptions and examined independent-approval and escalation options for a future-state RBAC design.'],['Security perspective','Focus on clear accountability, transparent approval paths and independent review—regardless of an organization’s identity platform or role model.'],['Control outcomes to measure','Ownership-mapping coverage · self-approval exceptions · approval routing accuracy · outstanding owner decisions.']]},
  entitlements:{title:'Entitlement rationalization & risk prioritization',sections:[['The roadblock','Enterprise access can be granted through groups, application permissions, shared folders, privileged accounts and direct entitlements. Ownership varies; bulk cleanup can disrupt legitimate operations.'],['My approach','Organized access by application, environment, privilege and accountable owner; surfaced overlap and low-use access for risk-based review, then recommended owner validation before consolidation or removal.'],['Security perspective','Designed the review strategy to adapt to applications, shared folders, privileged access and direct assignments—not only predefined roles.'],['Control outcomes to measure','Owner-review coverage · zero-use role decisions · approved consolidation candidates · aged exception and remediation counts.']]},
